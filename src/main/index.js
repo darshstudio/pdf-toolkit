@@ -6,9 +6,11 @@ import icon from '../../resources/icon.png?asset'
 function createWindow() {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
-    width: 900,
-    height: 670,
+    width: 1200,
+    height: 900,
+    frame: false,
     show: false,
+    center: true,
     autoHideMenuBar: true,
     ...(process.platform === 'linux' ? { icon } : {}),
     webPreferences: {
@@ -18,6 +20,8 @@ function createWindow() {
   })
 
   mainWindow.on('ready-to-show', () => {
+    // mainWindow.webContents.openDevTools()
+    mainWindow.maximize()
     mainWindow.show()
   })
 
@@ -33,6 +37,8 @@ function createWindow() {
   } else {
     mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
   }
+
+  return mainWindow
 }
 
 // This method will be called when Electron has finished
@@ -52,7 +58,13 @@ app.whenReady().then(() => {
   // IPC test
   ipcMain.on('ping', () => console.log('pong'))
 
-  createWindow()
+  const mainWindow = createWindow()
+
+  ipcMain.on('window:close', () => mainWindow.close())
+  ipcMain.on('window:minimize', () => mainWindow.minimize())
+  ipcMain.on('window:maximize', () =>
+    !mainWindow.isMaximized ? mainWindow.maximize() : mainWindow.maximize()
+  )
 
   app.on('activate', function () {
     // On macOS it's common to re-create a window in the app when the

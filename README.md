@@ -1,6 +1,8 @@
-# pdf-toolkit
+# PDF Toolkit
 
-An Electron application with Vue
+An Electron application with Vue for managing PDF files.
+
+![Application Screenshot](./screenshots/screenshot-0.png)
 
 ## Recommended IDE Setup
 
