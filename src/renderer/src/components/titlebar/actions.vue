@@ -10,9 +10,9 @@ const actionsStore = useActionsStore()
     <button @click.prevent="actionsStore.windowMinimize">
       <Minus :size="12" />
     </button>
-    <button @click.prevent="actionsStore.windowMaximize">
+    <!--button @click.prevent="actionsStore.windowMaximize">
       <Maximize2 :size="12" />
-    </button>
+    </button-->
     <button @click.prevent="actionsStore.windowClose" class="close-button">
       <X :size="12" />
     </button>
